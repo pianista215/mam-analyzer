@@ -139,3 +139,46 @@ def test_check_zfw_changed_flags_inflight_change(evaluator):
     assert len(cruise.analysis.issues) == 1
     assert cruise.analysis.issues[0].code == Issues.ISSUE_ZFW_MODIFIED
     assert cruise.analysis.issues[0].value == 5000
+
+
+def test_check_zfw_changed_ignores_small_inflight_variation(evaluator):
+    """Some simulators (e.g. MSFS 2024) slightly change ZFW while airborne."""
+    base = datetime(2026, 1, 1, 10, 0, 0)
+    takeoff = make_phase("takeoff", [make_event(base)])
+    cruise = make_phase("cruise", [
+        make_event(base + timedelta(minutes=10), ZFW=1010),
+        make_event(base + timedelta(minutes=15), ZFW=990),
+    ])
+    landing = make_phase("final_landing", [make_event(base + timedelta(minutes=20))])
+
+    evaluator.check_zfw_changed([takeoff, cruise, landing], initial_zfw=1000)
+
+    assert cruise.analysis.issues == []
+
+
+def test_check_zfw_changed_ignores_variation_at_threshold(evaluator):
+    base = datetime(2026, 1, 1, 10, 0, 0)
+    takeoff = make_phase("takeoff", [make_event(base)])
+    cruise = make_phase("cruise", [
+        make_event(base + timedelta(minutes=10), ZFW=1030),
+        make_event(base + timedelta(minutes=15), ZFW=970),
+    ])
+    landing = make_phase("final_landing", [make_event(base + timedelta(minutes=20))])
+
+    evaluator.check_zfw_changed([takeoff, cruise, landing], initial_zfw=1000)
+
+    assert cruise.analysis.issues == []
+
+
+@pytest.mark.parametrize("modified_zfw", [1031, 969])
+def test_check_zfw_changed_flags_variation_above_threshold(evaluator, modified_zfw):
+    base = datetime(2026, 1, 1, 10, 0, 0)
+    takeoff = make_phase("takeoff", [make_event(base)])
+    cruise = make_phase("cruise", [make_event(base + timedelta(minutes=10), ZFW=modified_zfw)])
+    landing = make_phase("final_landing", [make_event(base + timedelta(minutes=20))])
+
+    evaluator.check_zfw_changed([takeoff, cruise, landing], initial_zfw=1000)
+
+    assert len(cruise.analysis.issues) == 1
+    assert cruise.analysis.issues[0].code == Issues.ISSUE_ZFW_MODIFIED
+    assert cruise.analysis.issues[0].value == modified_zfw

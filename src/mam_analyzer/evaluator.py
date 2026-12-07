@@ -14,6 +14,9 @@ from mam_analyzer.utils.search import find_first_index_backward, find_first_inde
 from mam_analyzer.utils.units import coords_differ, haversine, meters_to_nm
 from mam_analyzer.utils.weight import event_has_zfw, get_zfw_as_int
 
+# Some simulators (notably MSFS 2024) slightly change ZFW while airborne.
+# In-flight variations up to this fraction of the initial ZFW are ignored.
+ZFW_MAX_INFLIGHT_VARIATION = 0.03
 
 
 class FlightEvaluator:
@@ -235,8 +238,9 @@ class FlightEvaluator:
         if takeoff_index is None or landing_index is None:
             return
 
-        # Zfw sometimes have small changes depending simulator. Allow 0.2% variation
-        max_variation = initial_zfw * 0.002
+        # Some simulators (e.g. MSFS 2024) change ZFW slightly in flight, so
+        # variations up to ZFW_MAX_INFLIGHT_VARIATION (3%) are ignored.
+        max_variation = initial_zfw * ZFW_MAX_INFLIGHT_VARIATION
         for i in range(takeoff_index, landing_index + 1):
             phase = phases[i]
             for event in phase.events:
