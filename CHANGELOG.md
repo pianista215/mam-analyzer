@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.10.2] - 2026-12-07
+
+- **`ZfwModified` tolerance raised to 10%**: some simulators, notably MSFS 2024, slightly change the ZFW while airborne (typically 10–30 kg). The previous 0.2% tolerance in `check_zfw_changed` raised false `ZfwModified` issues on those flights. In-flight ZFW changes of up to 10% of the pre-takeoff ZFW are now ignored; only larger changes raise the issue. Small genuine in-flight ZFW changes are no longer detected
+
 ## [1.10.1] - 2026-09-21
 
 - **`TakeoffDetector` no longer mistakes a bump while taxiing for the takeoff**: the detector took the first `onGround=False` event as the liftoff. Taxiing over uneven ground also reports `onGround=False` for a couple of seconds, so on those flights the takeoff phase was anchored to the hop instead of the real takeoff run. Since the aircraft settles back down almost immediately, the resulting phase window contained a `LandingVSFpm` event and no liftoff, and `TakeoffAnalyzer` aborted the whole report with `RuntimeError: Can't get meters and speed for takeoff phase`. A liftoff candidate now only counts when the aircraft either stays airborne for more than 20 seconds or gets airborne again within 20 seconds of touching back down — the latter keeps genuine bounced takeoffs anchored to the first liftoff, so `TakeoffBounces` is unaffected. The window matches `FinalLandingDetector`'s own bounce threshold
