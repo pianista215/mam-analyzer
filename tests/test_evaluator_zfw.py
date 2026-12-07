@@ -146,8 +146,8 @@ def test_check_zfw_changed_ignores_small_inflight_variation(evaluator):
     base = datetime(2026, 1, 1, 10, 0, 0)
     takeoff = make_phase("takeoff", [make_event(base)])
     cruise = make_phase("cruise", [
-        make_event(base + timedelta(minutes=10), ZFW=1030),
-        make_event(base + timedelta(minutes=15), ZFW=970),
+        make_event(base + timedelta(minutes=10), ZFW=1010),
+        make_event(base + timedelta(minutes=15), ZFW=990),
     ])
     landing = make_phase("final_landing", [make_event(base + timedelta(minutes=20))])
 
@@ -160,8 +160,8 @@ def test_check_zfw_changed_ignores_variation_at_threshold(evaluator):
     base = datetime(2026, 1, 1, 10, 0, 0)
     takeoff = make_phase("takeoff", [make_event(base)])
     cruise = make_phase("cruise", [
-        make_event(base + timedelta(minutes=10), ZFW=1100),
-        make_event(base + timedelta(minutes=15), ZFW=900),
+        make_event(base + timedelta(minutes=10), ZFW=1030),
+        make_event(base + timedelta(minutes=15), ZFW=970),
     ])
     landing = make_phase("final_landing", [make_event(base + timedelta(minutes=20))])
 
@@ -170,7 +170,7 @@ def test_check_zfw_changed_ignores_variation_at_threshold(evaluator):
     assert cruise.analysis.issues == []
 
 
-@pytest.mark.parametrize("modified_zfw", [1101, 899])
+@pytest.mark.parametrize("modified_zfw", [1031, 969])
 def test_check_zfw_changed_flags_variation_above_threshold(evaluator, modified_zfw):
     base = datetime(2026, 1, 1, 10, 0, 0)
     takeoff = make_phase("takeoff", [make_event(base)])

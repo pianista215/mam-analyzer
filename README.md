@@ -110,7 +110,7 @@ The analyzer produces a JSON report with:
 | `AirborneAllEnginesStopped` | All engines stopped in flight |
 | `LandingSomeEngineStopped` | Landing with engine(s) stopped |
 | `LandingAllEnginesStopped` | Landing with all engines stopped |
-| `ZfwModified` | Zero fuel weight changed by more than 10% during flight |
+| `ZfwModified` | Zero fuel weight changed by more than 3% during flight |
 
 ## License
 

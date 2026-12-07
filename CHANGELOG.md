@@ -2,7 +2,7 @@
 
 ## [1.10.2] - 2026-12-07
 
-- **`ZfwModified` tolerance raised to 10%**: some simulators, notably MSFS 2024, slightly change the ZFW while airborne (typically 10–30 kg). The previous 0.2% tolerance in `check_zfw_changed` raised false `ZfwModified` issues on those flights. In-flight ZFW changes of up to 10% of the pre-takeoff ZFW are now ignored; only larger changes raise the issue. Small genuine in-flight ZFW changes are no longer detected
+- **`ZfwModified` tolerance raised to 3%**: some simulators, notably MSFS 2024, slightly change the ZFW while airborne (typically 10–30 kg). The previous 0.2% tolerance in `check_zfw_changed` raised false `ZfwModified` issues on those flights. In-flight ZFW changes of up to 3% of the pre-takeoff ZFW are now ignored; only larger changes raise the issue. Small genuine in-flight ZFW changes are no longer detected
 
 ## [1.10.1] - 2026-09-21
 

@@ -16,7 +16,7 @@ from mam_analyzer.utils.weight import event_has_zfw, get_zfw_as_int
 
 # Some simulators (notably MSFS 2024) slightly change ZFW while airborne.
 # In-flight variations up to this fraction of the initial ZFW are ignored.
-ZFW_MAX_INFLIGHT_VARIATION = 0.10
+ZFW_MAX_INFLIGHT_VARIATION = 0.03
 
 
 class FlightEvaluator:
@@ -239,7 +239,7 @@ class FlightEvaluator:
             return
 
         # Some simulators (e.g. MSFS 2024) change ZFW slightly in flight, so
-        # variations up to ZFW_MAX_INFLIGHT_VARIATION (10%) are ignored.
+        # variations up to ZFW_MAX_INFLIGHT_VARIATION (3%) are ignored.
         max_variation = initial_zfw * ZFW_MAX_INFLIGHT_VARIATION
         for i in range(takeoff_index, landing_index + 1):
             phase = phases[i]
